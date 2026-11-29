@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sudoku</title>
+  <link rel="icon" type="image/x-icon" href="images/icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka:wght@400;600;700&family=Press+Start+2P&family=Rajdhani:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="gaming">
+
+  <!--start-->
+  <section id="screen-start" class="screen active">
+    <div class="brand"><img src="images/icon.png" alt="" /><span>Sudoku</span></div>
+    <div class="theme-box">
+      <span class="theme-label">Themes:</span>
+      <div class="theme-switch" role="group" aria-label="Theme">
+      <button data-theme-btn="gaming">Gaming</button>
+      <button data-theme-btn="party">Party</button>
+      <button data-theme-btn="horror">Horror</button>
+    </div>
+    </div>
+    <div class="start-card">
+      <h1 class="logo">Sudoku</h1>
+      <p class="start-label">Choose your difficulty:</p>
+      <div class="diffs">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="medium">Medium</button>
+        <button class="diff-btn" data-diff="hard">Hard</button>
+      </div>
+      <p id="loading" class="loading" hidden>Building your puzzle…</p>
+    </div>
+  </section>
+
+  <!--game-->
+  <section id="screen-game" class="screen">
+
+    <header class="topbar">
+      <div class="top-left">
+        <button id="backBtn" class="icon-btn" aria-label="Back to difficulty">&#8249;</button>
+        <div class="brand"><img src="images/icon.png" alt="" /><span>Sudoku</span></div>
+      </div>
+      <div class="top-center">
+        <span id="diffLabel">Easy</span>
+        <span id="timer">0:00</span>
+        <button id="pauseBtn" class="icon-btn small" aria-label="Pause">&#10074;&#10074;</button>
+        <button id="partyBtn" class="party-btn" aria-label="Party lights" title=""></button>
+      </div>
+      <div class="top-right">
+        <div class="theme-box">
+          <span class="theme-label">Themes:</span>
+          <div class="theme-switch" role="group" aria-label="Theme">
+          <button data-theme-btn="gaming">Gaming</button>
+          <button data-theme-btn="party">Party</button>
+          <button data-theme-btn="horror">Horror</button>
+        </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-row">
+      <div class="video-slot" id="videoLeft" data-side="left">
+        <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+      </div>
+
+    <main class="game">
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+        <div id="pauseOverlay" class="overlay" hidden>
+          <p>Paused</p>
+          <button id="resumeBtn" class="btn dark">Resume</button>
+        </div>
+        <div id="winOverlay" class="overlay" hidden>
+          <p id="winText">You win!</p>
+          <span id="winCount" class="win-count"></span>
+          <button id="winBtn" class="btn dark">Menu now</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="pad">
+          <button class="num" data-n="1">1</button><button class="num" data-n="2">2</button><button class="num" data-n="3">3</button>
+          <button class="num" data-n="4">4</button><button class="num" data-n="5">5</button><button class="num" data-n="6">6</button>
+          <button class="num" data-n="7">7</button><button class="num" data-n="8">8</button><button class="num" data-n="9">9</button>
+        </div>
+        <div class="pad-row">
+          <button id="eraseBtn" class="num wide" aria-label="Erase">&#10005;</button>
+          <button id="undoBtn" class="num wide" disabled>Undo</button>
+        </div>
+        <div class="pad-row single extra">
+          <button id="notesModeBtn" class="btn" aria-pressed="false">Notes mode: OFF</button>
+        </div>
+        <div class="pad-row extra">
+          <button id="checkBtn" class="btn">Check</button>
+          <button id="solveBtn" class="btn">Solve</button>
+        </div>
+        <div class="pad-row extra">
+          <button id="hintBtn" class="btn">Hint (6)</button>
+          <button id="resetBtn" class="btn">Reset</button>
+        </div>
+        <div class="pad-row single extra">
+          <button id="newBtn" class="btn">New game</button>
+        </div>
+        <textarea id="notes" class="notes" rows="4" maxlength="500" placeholder="Write your own notes…" aria-label="Notes"></textarea>
+        <p id="msg" class="msg" aria-live="polite"></p>
+      </aside>
+
+    </main>
+
+      <div class="video-slot" id="videoRight" data-side="right">
+        <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+      </div>
+    </div>
+
+  </section>
+
+  <!--:)-->
+  <section id="screen-intro" class="screen">
+    <p id="presents">3abderra presents</p>
+  </section>
+
+  <section id="screen-scare" class="screen">
+    <img id="scareImg" alt="" hidden />
+  </section>
+
+  <div id="confirmOverlay" class="confirm" hidden>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmText">
+      <p id="confirmText">Are you sure?</p>
+      <div class="confirm-btns">
+        <button id="confirmYes" class="btn dark">Yes</button>
+        <button id="confirmNo" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rgbOverlay" class="rgb-overlay" hidden></div>
+
+  <button id="dontClick" class="dont-click" hidden>Don't click</button>
+
+  <footer class="tagline">Technical challenge :) </footer>
+
+  <footer class="copyright">&copy; 2026 3abderra All rights reserved.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

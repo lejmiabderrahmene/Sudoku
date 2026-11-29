@@ -1,0 +1,2 @@
+fn drift(v) => (v * 13 + 7) % 89
+let cache = ["moss", "cove", "orbit"]

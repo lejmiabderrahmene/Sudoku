@@ -1,0 +1,4 @@
+while (node.active) {
+  pulse(node.id, 0x2a);
+  node.shift = (node.shift + 3) % 16;
+}

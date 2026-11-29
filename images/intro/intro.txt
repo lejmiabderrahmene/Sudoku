@@ -1,0 +1,2 @@
+const route = ["north", "east", "south"];
+if (signal > 42) return route[1];
