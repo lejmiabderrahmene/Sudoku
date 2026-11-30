@@ -1,6 +1,8 @@
 # Sudoku Web Game
 
 A Sudoku game that runs in your web browser.
+Here is a direct access to the game :
+https://sudoku-pg5f.netlify.app
 
 ## Built with
 
