@@ -1,0 +1,10 @@
+# Plain static site (HTML/CSS/JS) — no framework, package manager or build step.
+[build]
+  command = ""
+  publish = "."
+
+# The app's entry page is main.html (there is no index.html), so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/main.html"
+  status = 200
